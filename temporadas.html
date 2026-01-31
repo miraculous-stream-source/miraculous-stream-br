@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Episódios - Miraculous Stream</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+    <audio id="mirage-audio" src="https://www.myinstants.com/media/sounds/miraculous-ladybug-mirage-sound-effect.mp3"></audio>
+
+    <header>
+        <div class="logo-text" onclick="changePage('index.html')" style="cursor:pointer;">← VOLTAR</div>
+    </header>
+
+    <div id="video-player-container" style="display:none; text-align:center; padding-top:100px; background:#000; padding-bottom:20px;">
+        <div class="language-selector" style="margin-bottom:20px;">
+            <img src="https://flagcdn.com/w40/br.png" class="flag-btn" onclick="switchLanguage('PT')" title="Português">
+            <img src="https://flagcdn.com/w40/us.png" class="flag-btn" onclick="switchLanguage('EN')" title="English">
+        </div>
+        <iframe id="youtube-player" width="80%" height="450" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-wrapper" style="padding:40px;">
+        <div class="carousel" id="episodes-list" style="flex-wrap:wrap; justify-content:center;"></div>
+    </div>
+
+    <script src="dados.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const t = urlParams.get('t');
+        if(t && typeof DB_MIRACULOUS !== 'undefined') {
+            const container = document.getElementById('episodes-list');
+            DB_MIRACULOUS[`temporada${t}`].forEach((ep, i) => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.innerHTML = `
+                    <img src="${ep.capa}" onclick="playAndSave('${t}', ${i})">
+                    <p style="text-align:center; padding:5px;">${ep.nome}</p>
+                    <button class="btn-add" onclick="toggleMyList('${t}', ${i})">⭐ Minha Lista</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function playAndSave(temp, idx) {
+            saveHistory(temp, idx);
+            playMediaFromData(`temporada${temp}`, idx);
+        }
+    </script>
+</body>
+</html>
